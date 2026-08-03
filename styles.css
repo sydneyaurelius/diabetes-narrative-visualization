@@ -1,0 +1,284 @@
+:root {
+  --bg: #EEF1EC;
+  --panel: #F8F9F6;
+  --ink: #1E2A28;
+  --muted: #70796F;
+  --line: #CBD1C4;
+  --baseline: #3F6E68;
+  --baseline-soft: #A9C4BF;
+  --risk: #B84C32;
+  --risk-soft: #E3B7A9;
+  --tab-inactive: #DCE1D6;
+  --tab-inactive-text: #8A9284;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 32px;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+#masthead {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+#scene-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0 0 8px 0;
+}
+
+#scene-dek {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 60ch;
+}
+
+/* --- Folder tab navigation (signature element) --- */
+#tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 28px;
+  padding-left: 4px;
+}
+
+.tab {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--tab-inactive);
+  color: var(--tab-inactive-text);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 9px 16px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  transform: translateY(6px);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tab .tab-index {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.tab .tab-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.tab:not([disabled]):hover {
+  transform: translateY(2px);
+}
+
+.tab[aria-current="true"] {
+  background: var(--panel);
+  color: var(--ink);
+  transform: translateY(0);
+  border-color: var(--line);
+  box-shadow: 0 -1px 0 var(--panel);
+  z-index: 2;
+}
+
+.tab[disabled] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* --- Chart panel --- */
+#chart-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0 8px 8px 8px;
+  padding: 20px 20px 8px;
+  position: relative;
+}
+
+#chart {
+  width: 100%;
+  height: 440px;
+  display: block;
+  overflow: visible;
+}
+
+.axis text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.axis path,
+.axis line {
+  stroke: var(--line);
+}
+
+.axis-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.threshold-line {
+  stroke: var(--risk);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.threshold-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--risk);
+}
+
+.dot {
+  fill-opacity: 0.85;
+  stroke: var(--panel);
+  stroke-width: 0.5;
+}
+
+.dot.below { fill: var(--baseline); }
+.dot.above { fill: var(--risk); }
+
+.dot:hover {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  fill-opacity: 1;
+}
+
+.bar {
+  cursor: pointer;
+}
+
+.bar-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.bar-sublabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--muted);
+  text-anchor: middle;
+}
+
+/* --- Annotations (consistent template) --- */
+.annotation-note-title {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  fill: var(--ink) !important;
+}
+
+.annotation-note-label {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  fill: var(--muted) !important;
+}
+
+.annotation path,
+.annotation line {
+  stroke: var(--risk);
+}
+
+.annotation-note-bg {
+  fill: var(--panel);
+  fill-opacity: 0.94;
+}
+
+/* --- Legend --- */
+#legend {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 14px;
+}
+.swatch:first-child { margin-left: 0; }
+.swatch.below { background: var(--baseline); }
+.swatch.above { background: var(--risk); }
+
+#instructions {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+#source-note {
+  margin-top: 36px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* --- Tooltip --- */
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 5px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.1s ease;
+  z-index: 10;
+  max-width: 220px;
+}
+
+#tooltip.visible { opacity: 1; }
+
+@media (max-width: 560px) {
+  #scene-title { font-size: 26px; }
+  #tabs { flex-wrap: wrap; }
+}

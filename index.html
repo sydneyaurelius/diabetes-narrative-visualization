@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Gets Diagnosed? &mdash; A Diabetes Risk Chart Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="masthead">
+    <div class="eyebrow">Vanderbilt Diabetes Study &middot; n = 403 patients</div>
+    <h1 id="scene-title">Who gets diagnosed?</h1>
+    <p id="scene-dek">A chart review of glycated hemoglobin (glyhb) across the patient population.</p>
+  </header>
+
+  <nav id="tabs" aria-label="Scene navigation">
+    <button class="tab" data-scene="overview" aria-current="true">
+      <span class="tab-index">Folder</span>
+      <span class="tab-label">Overview</span>
+    </button>
+    <button class="tab" data-scene="age" disabled>
+      <span class="tab-index">01</span>
+      <span class="tab-label">By Age</span>
+    </button>
+    <button class="tab" data-scene="frame" disabled>
+      <span class="tab-index">02</span>
+      <span class="tab-label">By Body Frame</span>
+    </button>
+    <button class="tab" data-scene="gender" disabled>
+      <span class="tab-index">03</span>
+      <span class="tab-label">By Gender</span>
+    </button>
+  </nav>
+
+  <main id="chart-panel">
+    <svg id="chart" aria-label="Diabetes risk chart"></svg>
+  </main>
+
+  <div id="legend">
+    <span class="swatch below"></span> below diabetic threshold
+    <span class="swatch above"></span> at or above threshold (glyhb &ge; 6.5)
+  </div>
+
+  <p id="instructions">Hover any point or bar for exact figures.</p>
+
+  <footer id="source-note">
+    Source: Vanderbilt University Biostatistics diabetes dataset (Willems, Schorling, et al.), Buckingham &amp; Louisa counties, VA.
+  </footer>
+
+</div>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-svg-annotation@2.5.1/d3-annotation.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
