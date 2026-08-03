@@ -1,13 +1,6 @@
-/* ============================================================
-   Who Gets Diagnosed? — a drill-down narrative visualization
-   Scenes  : overview -> age | frame | gender
-   Params  : state.scene, state.data, state.hovered
-   Triggers: tab clicks, bar/dot hover
-   ============================================================ */
-
 const VB_W = 800;
 const VB_H = 440;
-const MARGIN = { top: 56, right: 30, bottom: 56, left: 56 };
+const MARGIN = { top: 56, right: 30, bottom: 56, left: 56 }; // leave room for y-aaxis label & percentage tick labels
 const INNER_W = VB_W - MARGIN.left - MARGIN.right;
 const INNER_H = VB_H - MARGIN.top - MARGIN.bottom;
 const THRESHOLD = 6.5;
@@ -76,7 +69,8 @@ function ageBucket(age) {
   return '61-92';
 }
 
-// jitter so dots don't reshuffle on redraw
+// ---- jitter -------------------------------------------------------------
+// so dots don't reshuffle on redraw
 function hashJitter(id) {
   let h = 0;
   const s = String(id);
@@ -88,6 +82,8 @@ function hashJitter(id) {
 const svg = d3.select('#chart').attr('viewBox', `0 0 ${VB_W} ${VB_H}`);
 const tooltip = d3.select('#tooltip');
 
+// data must be in data/diabetes.csv
+// if this does not exist, data will not load & tabs will be disabled
 d3.csv('data/diabetes.csv', d3.autoType).then(raw => {
   const data = raw
     .filter(d => d.glyhb != null && d.age != null && d.gender && d.frame)
@@ -270,6 +266,7 @@ function renderDrilldown(dim, data) {
   addDimAnnotation(g, dim, groups, x, y);
 }
 
+// ---- render annoatation dynamically ------------------------------------------
 function addDimAnnotation(g, dim, groups, x, y) {
   // anchor every note near a fixed safe zone at the top of the inner chart,
   // flipping left/right so the 190px-wide note never runs off either edge
@@ -312,6 +309,7 @@ function addDimAnnotation(g, dim, groups, x, y) {
 }
 
 // ---- shared annotation template ------------------------------------------
+// keeps title/label styleing consistent
 function addAnnotation(g, { x, y, dx, dy, title, label }) {
   const ann = [{
     note: { title, label, wrap: 190, padding: 8 },

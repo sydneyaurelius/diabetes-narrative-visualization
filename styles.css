@@ -61,7 +61,7 @@ body {
   max-width: 60ch;
 }
 
-/* --- Folder tab navigation (signature element) --- */
+/* --- Folder tab navigation --- */
 #tabs {
   display: flex;
   gap: 4px;
@@ -196,7 +196,7 @@ body {
   text-anchor: middle;
 }
 
-/* --- Annotations (consistent template) --- */
+/* --- Annotations --- */
 .annotation-note-title {
   font-family: var(--font-body) !important;
   font-weight: 600 !important;
